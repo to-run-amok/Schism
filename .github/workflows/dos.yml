@@ -1,0 +1,54 @@
+name: uno
+on: push
+jobs:
+  Lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code
+        uses: actions/checkout@v7
+
+      - name: Dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+  
+  Test:
+    needs: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code
+        uses: actions/checkout@v7
+
+      - name: Dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm run test
+
+  Build:
+    needs: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code
+        uses: actions/checkout@v7
+
+      - name: Dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+    
+  Deploy:
+    needs: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code
+        uses: actions/checkout@v7
+
+      - name: Dependencies
+        run: npm ci
+
+      - name: Deploy
+        run: echo "Deployment"
+
