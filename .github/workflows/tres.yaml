@@ -1,0 +1,9 @@
+name: tres
+on: issues
+jobs:
+  jelk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get Context
+        run: echo "${{ toJSON(github.event)}}"

@@ -1,4 +1,4 @@
-name: uno
+name: dos
 on: push
 jobs:
   Lint:
